@@ -185,7 +185,7 @@ export const projects = [
     description:
       "A full-stack healthcare platform for booking doctor consultations, managing appointments, and handling patient–doctor–admin workflows.",
     image: "/images/ph-health-img.jpg",
-    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma"],
+    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma" , "Express.js", "Better-Auth"],
     clientHref: "https://github.com/thetawhidulislam/ph-health-client",
     serverHref: "https://github.com/thetawhidulislam/ph-health-server",
     liveHref: "https://ph-health-client.vercel.app/",
