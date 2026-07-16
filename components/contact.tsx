@@ -42,10 +42,10 @@ function Field({
   textarea?: boolean;
 }) {
   const shared =
-    "peer w-full bg-transparent outline-none border-2 border-[#e2e0e0] text-white font-medium text-[0.95rem] tracking-wide placeholder-transparent transition-colors focus:border-white";
+    "peer w-full bg-transparent outline-none border-2 border-[#e2e0e0] text-white font-medium text-sm sm:text-[0.95rem] tracking-wide placeholder-transparent transition-colors focus:border-white";
 
   return (
-    <div className="relative my-4">
+    <div className="relative my-3 sm:my-4">
       {textarea ? (
         <textarea
           id={id}
@@ -53,7 +53,7 @@ function Field({
           placeholder=" "
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`${shared} rounded-xl px-5 py-3 min-h-[150px] resize-none`}
+          className={`${shared} rounded-2xl px-4 py-3 min-h-[120px] sm:min-h-[150px] sm:px-5 resize-none`}
         />
       ) : (
         <input
@@ -63,17 +63,17 @@ function Field({
           placeholder=" "
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className={`${shared} rounded-full px-5 py-2.5`}
+          className={`${shared} rounded-2xl px-4 py-2.5 sm:rounded-full sm:px-5`}
         />
       )}
       <label
         htmlFor={id}
         className={`absolute left-4 ${
           textarea ? "top-4" : "top-1/2 -translate-y-1/2"
-        } text-[#fafafa] text-sm font-normal pointer-events-none transition-all duration-300
-          peer-focus:-top-2.5 peer-focus:translate-y-0 peer-focus:text-xs peer-focus:bg-crimson peer-focus:px-1
+        } text-[#fafafa] text-xs sm:text-sm font-normal pointer-events-none transition-all duration-300
+          peer-focus:-top-2.5 peer-focus:translate-y-0 peer-focus:text-[11px] sm:peer-focus:text-xs peer-focus:bg-crimson peer-focus:px-1
           peer-[:not(:placeholder-shown)]:-top-2.5 peer-[:not(:placeholder-shown)]:translate-y-0
-          peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-crimson peer-[:not(:placeholder-shown)]:px-1`}
+          peer-[:not(:placeholder-shown)]:text-[11px] sm:peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:bg-crimson peer-[:not(:placeholder-shown)]:px-1`}
       >
         {label}
       </label>
@@ -115,49 +115,51 @@ export function Contact() {
   }
 
   return (
-    <section className="py-12 font-body">
+    <section className="py-10 sm:py-12 font-body">
       <h2 id="contact" className="section-title scroll-mt-24">
         Contact Us
       </h2>
 
-      <div className="container flex items-center justify-center min-h-[50vh] py-4">
-        <div className="w-full max-w-[1100px] bg-white rounded-lg shadow-[0_0_20px_1px_rgba(0,0,0,0.1)] overflow-hidden grid md:grid-cols-2">
-          <div className="p-8 md:p-9 flex flex-col">
-            <h3 className="text-black text-2xl font-medium mb-3">
+      <div className="container px-4 sm:px-6 lg:px-8 flex items-center justify-center min-h-[50vh] py-4 sm:py-6">
+        <div className="w-full max-w-[1100px] bg-white rounded-2xl shadow-[0_0_20px_1px_rgba(0,0,0,0.1)] overflow-hidden grid md:grid-cols-2">
+          <div className="p-6 sm:p-8 md:p-9 flex flex-col">
+            <h3 className="text-black text-xl sm:text-2xl font-medium mb-2 sm:mb-3">
               {contact.heading}
             </h3>
-            <p className="text-[#333] my-5">{contact.blurb}</p>
+            <p className="text-[#333] my-4 sm:my-5 text-sm sm:text-base leading-7">
+              {contact.blurb}
+            </p>
 
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-[#555]">
-                <MapPin className="text-crimson shrink-0" size={26} />
-                <p className="text-black text-[18px] tracking-wide">
+              <div className="flex items-start gap-3 text-[#555]">
+                <MapPin className="text-crimson shrink-0 mt-1" size={24} />
+                <p className="text-black text-base sm:text-[18px] tracking-wide break-words leading-6">
                   {profile.location}
                 </p>
               </div>
-              <div className="flex items-center gap-3 text-[#555]">
-                <Mail className="text-crimson shrink-0" size={26} />
+              <div className="flex items-start gap-3 text-[#555]">
+                <Mail className="text-crimson shrink-0 mt-1" size={24} />
                 <a
                   href={`mailto:${profile.email}`}
-                  className="text-black text-[18px] tracking-wide"
+                  className="text-black text-base sm:text-[18px] tracking-wide break-words leading-6"
                 >
                   {profile.email}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-[#555]">
-                <Phone className="text-crimson shrink-0" size={26} />
+              <div className="flex items-start gap-3 text-[#555]">
+                <Phone className="text-crimson shrink-0 mt-1" size={24} />
                 <a
                   href={`tel:${profile.phone}`}
-                  className="text-black text-[18px] tracking-wide"
+                  className="text-black text-base sm:text-[18px] tracking-wide break-words leading-6"
                 >
                   {profile.phone}
                 </a>
               </div>
             </div>
 
-            <div className="pt-8">
-              <p className="text-black">Connect with us :</p>
-              <div className="flex mt-2 gap-2">
+            <div className="pt-6 sm:pt-8">
+              <p className="text-black text-sm sm:text-base">Connect with us :</p>
+              <div className="flex mt-2 flex-wrap gap-2">
                 {socials.map((s) => {
                   const Icon = getSocialIcon(s.label);
 
@@ -168,7 +170,7 @@ export function Contact() {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={s.label}
-                      className="w-9 h-9 rounded flex items-center justify-center text-white
+                      className="w-9 h-9 rounded flex items-center justify-center text-white shrink-0
                         bg-gradient-to-br from-[#cf2547] to-[#ff0033] transition-transform duration-300
                         hover:scale-125 hover:rounded-md hover:shadow-[3px_3px_1.5px_#000]"
                     >
@@ -179,9 +181,8 @@ export function Contact() {
               </div>
             </div>
 
-            {/* fills the leftover whitespace at the bottom of the left card */}
-            <div className="mt-auto pt-8">
-              <span className="inline-flex items-center gap-2 rounded-full border border-crimson/30 bg-crimson/5 px-4 py-1.5 text-sm font-medium text-crimson">
+            <div className="mt-auto pt-6 sm:pt-8">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-crimson/30 bg-crimson/5 px-4 py-1.5 text-sm font-medium text-crimson">
                 Available for freelance &amp; full-time roles
               </span>
             </div>
@@ -189,9 +190,9 @@ export function Contact() {
 
           <form
             onSubmit={handleSubmit}
-            className="relative bg-crimson p-8 md:p-9"
+            className="relative bg-crimson p-6 sm:p-8 md:p-9"
           >
-            <h3 className="text-white text-2xl font-medium mb-3">
+            <h3 className="text-white text-xl sm:text-2xl font-medium mb-2 sm:mb-3">
               Send a message
             </h3>
 
@@ -226,7 +227,7 @@ export function Contact() {
             <button
               type="submit"
               disabled={status === "sending"}
-              className="mt-2 w-full px-6 py-2.5 bg-white border-2 border-[#fafafa] text-crimson text-lg font-medium
+              className="mt-2 w-full px-6 py-2.5 bg-white border-2 border-[#fafafa] text-crimson text-base sm:text-lg font-medium
                 rounded-full transition-all duration-300 hover:bg-transparent hover:text-white
                 hover:-translate-y-0.5 hover:shadow-[3px_3px_1.5px_rgba(0,0,0,0.25)]
                 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
