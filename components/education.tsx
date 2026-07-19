@@ -1,12 +1,15 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   GraduationCap,
   LayoutTemplate,
   Code2,
+  Sparkles,
   ExternalLink,
+  ChevronDown,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -19,6 +22,8 @@ interface CertificateCardData {
   certificateHref?: string;
 }
 
+const PAGE_SIZE = 3;
+
 const items: CertificateCardData[] = [
   {
     icon: GraduationCap,
@@ -28,15 +33,7 @@ const items: CertificateCardData[] = [
     image:
       "https://upload.wikimedia.org/wikipedia/commons/9/9b/Feni_Computer_Institute.jpg",
   },
-  {
-    icon: LayoutTemplate,
-    eyebrow: "Certification",
-    title: "Responsive Website Design",
-    subtitle: "Twoinsfot Technology",
-    image: "/images/twoinsoft_tawhidul_islam.jpg",
-    certificateHref:
-      "https://drive.google.com/file/d/1CD9GQTXOYyN0MWLc2pHXfc6-69mWBxgo/view",
-  },
+  
   {
     icon: Code2,
     eyebrow: "Certification",
@@ -45,6 +42,24 @@ const items: CertificateCardData[] = [
     image: "/images/certificate.jpg",
     certificateHref:
       "https://drive.google.com/file/d/1vz7yRR92p6W4CdjEXfiZrQBIP9DlzDAH/view",
+  },
+  {
+    icon: Sparkles,
+    eyebrow: "Certification",
+    title: "Next Level AI-Driven Software Engineering Bootcamp",
+    subtitle: "Programming Hero",
+    image: "/images/certificate_student.jpg",
+    certificateHref:
+      "https://drive.google.com/file/d/1WJaBNd2J7QqOidESjSoVVM4BXPO0o_ns/view?usp=sharing",
+  },
+  {
+    icon: LayoutTemplate,
+    eyebrow: "Certification",
+    title: "Responsive Website Design",
+    subtitle: "Twoinsfot Technology",
+    image: "/images/twoinsoft_tawhidul_islam.jpg",
+    certificateHref:
+      "https://drive.google.com/file/d/1CD9GQTXOYyN0MWLc2pHXfc6-69mWBxgo/view",
   },
 ];
 
@@ -60,7 +75,6 @@ function CertificateCard({
   return (
     <Reveal delay={delay} className="h-full">
       <div className="group relative h-full min-h-[280px] rounded-2xl overflow-hidden border border-black/5 shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgb(0,0,0,0.12)]">
-        {/* background layer: certificate image or gradient fallback */}
         <div className="absolute inset-0">
           {image ? (
             <Image
@@ -73,11 +87,9 @@ function CertificateCard({
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-crimson/90 via-crimson to-crimson-dark" />
           )}
-          {/* opacity/gradient overlay so text stays legible on any image */}
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/10 group-hover:from-black/90 transition-colors duration-300" />
         </div>
 
-        {/* glass icon badge */}
         <div className="absolute top-5 left-5 flex items-center justify-center w-11 h-11 rounded-xl bg-white/15 backdrop-blur-md border border-white/20 text-white">
           <Icon size={20} strokeWidth={1.75} />
         </div>
@@ -94,7 +106,6 @@ function CertificateCard({
           </Link>
         )}
 
-        {/* content pinned to bottom, over the overlay */}
         <div className="relative flex flex-col justify-end h-full p-6 pointer-events-none">
           <p className="text-xs font-semibold uppercase tracking-widest text-white/70 mb-2">
             {eyebrow}
@@ -110,6 +121,23 @@ function CertificateCard({
 }
 
 export function Education() {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const visibleItems = items.slice(0, visibleCount);
+  const hasMore = visibleCount < items.length;
+  const isExpanded = !hasMore && items.length > PAGE_SIZE;
+
+  function handleToggle() {
+    if (hasMore) {
+      setVisibleCount((c) => Math.min(c + PAGE_SIZE, items.length));
+    } else {
+      setVisibleCount(PAGE_SIZE);
+      document
+        .getElementById("education")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
   return (
     <section id="education" className="relative py-16 sm:py-24 overflow-hidden">
       <div
@@ -133,10 +161,31 @@ export function Education() {
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 normal-case text-left">
-          {items.map((item, index) => (
-            <CertificateCard key={item.title} data={item} delay={index * 100} />
-          ))}
+          {visibleItems.map((item, index) => {
+            const isNewBatch = index >= visibleCount - PAGE_SIZE;
+            const delay = isNewBatch ? (index % PAGE_SIZE) * 100 : 0;
+            return (
+              <CertificateCard key={item.title} data={item} delay={delay} />
+            );
+          })}
         </div>
+
+        {(hasMore || isExpanded) && (
+          <div className="flex justify-center mt-10">
+            <button
+              onClick={handleToggle}
+              className="group inline-flex items-center gap-2 border-2 border-crimson text-crimson hover:bg-crimson hover:text-white font-semibold text-sm px-6 py-3 rounded-full transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+            >
+              {hasMore ? "Load More" : "Show Less"}
+              <ChevronDown
+                size={16}
+                className={`transition-transform duration-300 ${
+                  hasMore ? "" : "rotate-180"
+                }`}
+              />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
