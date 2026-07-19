@@ -185,7 +185,15 @@ export const projects = [
     description:
       "A full-stack healthcare platform for booking doctor consultations, managing appointments, and handling patient–doctor–admin workflows.",
     image: "/images/ph-health-img.jpg",
-    tags: ["Next.js", "TypeScript", "Node.js", "PostgreSQL", "Prisma" , "Express.js", "Better-Auth"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "Prisma",
+      "Express.js",
+      "Better-Auth",
+    ],
     clientHref: "https://github.com/thetawhidulislam/ph-health-client",
     serverHref: "https://github.com/thetawhidulislam/ph-health-server",
     liveHref: "https://ph-health-client.vercel.app/",
@@ -204,6 +212,43 @@ export const projects = [
       "// DRAFT — edit with your real experience\nCoordinating four different roles (super admin, admin, doctor, patient) on one schedule/booking system was the hardest part — making sure a doctor's availability, an in-progress booking, and a completed Stripe payment never drifted out of sync. Wiring better-auth for both email/password and Google OAuth, plus OTP verification, on top of that also took real care to get the edge cases right.",
     futurePlans:
       "// DRAFT — edit with your real plans\nAdd real-time notifications for appointment status changes, video-call based consultations for remote patients, and a doctor availability calendar that syncs with Google Calendar.",
+  },
+  {
+    id: "medistore",
+    title: "MediStore",
+    description:
+      "A full-stack online pharmacy platform where customers browse and order medicines from verified sellers, with role-based dashboards for admin, seller, and customer.",
+    image: "/images/medistore.jpg",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "PostgreSQL",
+      "Prisma",
+      "Better-Auth",
+      "Stripe",
+      "Recharts",
+    ],
+    clientHref: "https://github.com/thetawhidulislam/mediStore_client",
+    serverHref: "https://github.com/thetawhidulislam/mediStore_server",
+    liveHref: "https://medistoreup.vercel.app/",
+    techStack:
+      "Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, TanStack Form, Zod, next-themes — Node.js, Express.js, Prisma ORM, PostgreSQL, better-auth, Stripe, Recharts",
+    features: [
+      "Role-based dashboards for Admin, Seller, and Customer with dedicated sidebars and stats",
+      "Email/password auth via better-auth, with demo-login quick-fill for easy testing",
+      "Medicine catalog with search, category & price filters, sorting, and pagination",
+      "Cart and multi-item checkout with Stripe-powered payments and COD support",
+      "Full order lifecycle management (pending → processing → shipped/cancelled) with role-specific permissions",
+      "Admin/Seller analytics dashboards with real-time bar and pie charts (revenue, order status breakdown)",
+      "Product reviews and ratings tied to completed orders",
+      "Light/dark mode with a consistent 3-color brand palette across the whole app",
+    ],
+    challenges:
+      "// DRAFT — edit with your real experience\nKeeping the order lifecycle (status vs payment status) correctly separated and in sync across the cart, checkout, Stripe webhook, and role-based dashboards was the trickiest part — a past schema change had silently dropped the order-status column, which took careful debugging of the whole order flow to catch and fix properly. Building seller-scoped analytics (revenue/orders filtered to only a seller's own medicines) without a direct relation to Orders also took some thought, since it required querying through the OrderItem → Medicine relation.",
+    futurePlans:
+      "// DRAFT — edit with your real plans\nAdd Google social login with proper account-linking, move medicine listing pagination to the backend for larger catalogs, and add a low-stock alert system for sellers.",
   },
   {
     id: "roktho-bondhon",
@@ -272,8 +317,6 @@ export const projects = [
       "// DRAFT — edit with your real plans\nAdd a real Node/Express + database backend for more robust order/inventory management, live order-status tracking for customers, and low-stock alerts for the admin when a menu item is running out.",
   },
 ];
-
-
 
 export const contact = {
   heading: "Let's get in touch",
