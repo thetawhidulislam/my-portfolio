@@ -58,7 +58,7 @@ export const profile = {
   heroBg: "/images/hero-bg.jpg",
   skillsBg: "/images/skills-bg.jpg",
   resumeHref:
-    "https://drive.google.com/file/d/1KqM-PTzpgheJhZpRECz-0NP0-ym0omd1/view?usp=sharing",
+    "https://drive.google.com/file/d/1hdfC4WrENUGDi_htywJxwobT_9Z1Xexx/view?usp=sharing",
 };
 
 export const socials = [
